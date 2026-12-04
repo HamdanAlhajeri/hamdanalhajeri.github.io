@@ -81,4 +81,5 @@
 .adrr .bad { color: #b3261e; }
 .adrr tr.best td { font-weight: 600; }
 .adrr .caption { margin-top: .55rem; color: var(--muted); font-size: .94rem; line-height: 1.45; }
-.adrr .replay .main { aspect-ratio: 5 / 2; }
+.adrr .replay-box[data-rotate="1"] .main { aspect-ratio: 5 / 2; }
+.adrr .readout .bad { color: #b3261e; font-weight: 600; }

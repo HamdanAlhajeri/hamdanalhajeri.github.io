@@ -50,22 +50,23 @@ pin: false
     <p>The car has two driving modes. <b>Follow the Gap</b> needs no map: on each scan it finds the widest opening in the LiDAR and steers into it. The <b>planned</b> mode first builds a map from recorded laps, plans a racing line with AVLite's race planner, and follows it with Pure Pursuit. Pure Pursuit steers towards a point a lookahead distance $L$ ahead, which sits $y$ to the side of the car:</p>
     $$\kappa = \frac{2\,|y|}{L^2}, \qquad \delta = \arctan(\kappa \, \ell)$$
     <p>where $\ell$ is the wheelbase. The planned speed at each point is the lowest of the speed cap, the corner limit $\sqrt{a_\text{lat} / |\kappa|}$, and what braking and acceleration allow from the points before and after it.</p>
-    <div id="replay" data-src="/assets/autodrive-roboracer/practice-laps.json">
+    <div class="replay-box" data-src="/assets/autodrive-roboracer/practice-laps.json" data-rotate="1" data-tick="PLAN"
+         data-cars='[["FTG","#d9772b"],["PLAN","#2350a5"]]'>
       <div class="controls">
-        <button class="btn" id="rp-play" aria-pressed="false">Play</button>
+        <button class="btn rp-play" aria-pressed="false">Play</button>
         <span class="seg" role="group" aria-label="Playback speed">
           <button data-speed="0.5" aria-pressed="false">0.5×</button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="2" aria-pressed="false">2×</button>
         </span>
-        <label><input type="checkbox" id="rp-line" checked> Racing line</label>
+        <label><input type="checkbox" class="rp-line" checked> Racing line</label>
       </div>
       <div class="replay">
         <canvas class="main" aria-label="Whole practice track with both recorded laps"></canvas>
         <div>
           <canvas class="close" aria-label="Close-up that follows the two cars"></canvas>
           <div class="readout">
-            <div><span>Time</span><span id="rp-time">0.0 s</span></div>
-            <div><span><i class="key" style="background:#d9772b"></i>Follow the Gap</span><span id="rp-FTG"></span></div>
-            <div><span><i class="key" style="background:#2350a5"></i>Planned line</span><span id="rp-PLAN"></span></div>
+            <div><span>Time</span><span class="rp-time">0.0 s</span></div>
+            <div><span><i class="key" style="background:#d9772b"></i>Follow the Gap</span><span data-out="FTG"></span></div>
+            <div><span><i class="key" style="background:#2350a5"></i>Planned line</span><span data-out="PLAN"></span></div>
           </div>
         </div>
       </div>
@@ -121,6 +122,33 @@ pin: false
     <p>We built a replica of the IROS 2026 RoboRacer track in the simulator and drove it with localization on. On wheel odometry alone the car lost its position 14 times at 6.9 m/s. Between two parallel walls the LiDAR cannot pin down where the car is along the corridor, so the estimate follows the wheels. The simulated wheels misread speed in a way that depends on acceleration: about 0.62 of true speed under hard braking, about 0.9 at cruise and up to 1.19 under hard acceleration.</p>
     <p>The IMU's forward acceleration is accurate, so speed now comes from the integrated IMU, pulled back towards the wheel speed with a gain that fades as acceleration grows. At cruise the wheels dominate; when braking or accelerating, the IMU does:</p>
     $$\dot{\hat v} = a_\text{imu} + k(a)\,\bigl(v_\text{wheel} - \hat v\bigr), \qquad k(a) = \frac{3.0}{1 + (a / 0.3)^2}$$
+    <div class="replay-box" data-src="/assets/autodrive-roboracer/iros-laps.json" data-follow="WHL"
+         data-cars='[["WHL","#d9772b"],["FUS","#2350a5"]]'>
+      <div class="controls">
+        <button class="btn rp-play" aria-pressed="false">Play</button>
+        <span class="seg" role="group" aria-label="Playback speed">
+          <button data-speed="1" aria-pressed="false">1×</button><button data-speed="2" aria-pressed="true">2×</button><button data-speed="4" aria-pressed="false">4×</button>
+        </span>
+        <span class="seg" role="group" aria-label="Close-up follows">
+          <button data-follow-car="WHL" aria-pressed="true">Follow wheels only</button><button data-follow-car="FUS" aria-pressed="false">Follow IMU fusion</button>
+        </span>
+        <label><input type="checkbox" class="rp-line" checked> Racing line</label>
+      </div>
+      <div class="replay">
+        <canvas class="main" aria-label="Whole IROS 2026 track with both recorded runs"></canvas>
+        <div>
+          <canvas class="close" aria-label="Close-up that follows one car and its estimated position"></canvas>
+          <div class="readout">
+            <div><span>Time</span><span class="rp-time">0.0 s</span></div>
+            <div><span><i class="key" style="background:#d9772b"></i>Wheels only</span><span data-out="WHL"></span></div>
+            <div><span>&emsp;position error</span><span data-err="WHL"></span></div>
+            <div><span><i class="key" style="background:#2350a5"></i>IMU fusion</span><span data-out="FUS"></span></div>
+            <div><span>&emsp;position error</span><span data-err="FUS"></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="caption">The first 100 s of two recorded runs on the IROS track, started together. Arrows are the true positions; rings are where each car thinks it is, joined to the truth, and turn red when more than 1 m off. Orange: wheel odometry only (7 m/s ceiling, 2.0 m/s² acceleration). Its estimate slips more than 1 m off four times, and the last slip ends in a crash at 96 s. Blue: IMU-fused odometry (10 m/s ceiling, 3.0 m/s²). It reaches 8.0 m/s, completes two laps, and its error never passes 0.6 m.</p>
+    </div>
     <figure>
       <div class="chart" id="c-iros"></div>
       <figcaption>Top speed for each 240 s run on the IROS track (20 and 21 November). With IMU fusion, localization held at every speed tried, up to 9.27 m/s. That run did 5 clean laps of 41.8 to 43.3 s, with 0.16 m mean error and 0.48 m p95. One run per setting, simulator only.</figcaption>
