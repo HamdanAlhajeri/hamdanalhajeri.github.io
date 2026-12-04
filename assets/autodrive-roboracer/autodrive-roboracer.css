@@ -1,0 +1,84 @@
+/* Styles for the AutoDRIVE RoboRacer post, scoped to .adrr so they don't touch the Chirpy theme.
+   Canvases and charts sit on white panels so they stay readable in dark mode. */
+.adrr {
+  --ink: #18212c;
+  --muted: #8a95a3;
+  --rule: rgba(138, 149, 163, .35);
+  --plan: #2350a5;
+  --ftg: #d9772b;
+}
+
+.adrr .lede { font-size: 1.15rem; line-height: 1.5; }
+.adrr .byline { color: var(--muted); font-size: .95rem; }
+.adrr .tt { font-family: var(--bs-font-monospace, monospace); font-size: .86em; }
+
+.adrr .status { display: inline-flex; align-items: center; gap: .5em; margin: 0 0 1rem; padding: .16rem .6rem .16rem .5rem; font-family: monospace; font-size: .8rem; color: #6b4a00; background: #fdf3d3; border: 1px solid #efd98d; border-radius: 3px; }
+.adrr .status::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: #c78f00; }
+
+.adrr .toc { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; padding: .7rem 0 0; margin: 1.2rem 0 0; border-top: 1px solid var(--rule); list-style: none; font-size: .96rem; }
+.adrr .toc li { margin: 0; }
+
+.adrr figure { margin: 1.6rem 0; }
+.adrr figcaption { margin-top: .55rem; color: var(--muted); font-size: .94rem; line-height: 1.45; text-align: left; }
+.adrr .frame { border: 1px solid var(--rule); border-radius: 4px; }
+.adrr video { display: block; max-width: 100%; }
+.adrr .run-video { max-width: 46rem; }
+
+/* Tables */
+.adrr table { width: 100%; border-collapse: collapse; font-size: .97rem; font-variant-numeric: tabular-nums; margin: 0; }
+.adrr caption { caption-side: top; text-align: left; color: var(--muted); font-size: .94rem; padding-bottom: .4rem; }
+.adrr th, .adrr td { padding: .36rem .7rem .36rem 0; border: 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; background: none; }
+.adrr th { font-weight: 600; border-bottom-color: currentColor; }
+.adrr .num { text-align: right; padding-right: 1.4rem; padding-left: .7rem; }
+.adrr tr > .num:last-child { padding-right: 0; }
+.adrr .scroll-x { overflow-x: auto; }
+
+/* Headline numbers */
+.adrr .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.1rem 1.25rem; margin: 1.4rem 0; padding: 1rem 0; border-block: 1px solid var(--rule); }
+.adrr .figs b { display: block; font: 400 1.75rem/1.1 KaTeX_Main, Georgia, serif; }
+.adrr .figs span { display: block; margin-top: .2rem; font-size: .92rem; line-height: 1.35; color: var(--muted); }
+
+/* Controls */
+.adrr .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin: 1rem 0; }
+.adrr .controls label { margin: 0; }
+.adrr .seg { display: inline-flex; border: 1px solid #c9d0d9; border-radius: 4px; overflow: hidden; }
+.adrr .seg button { font: inherit; font-size: .95rem; padding: .3rem .85rem; background: #fff; color: #5a6675; border: 0; border-left: 1px solid #c9d0d9; cursor: pointer; }
+.adrr .seg button:first-child { border-left: 0; }
+.adrr .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.adrr select, .adrr .btn { font: inherit; font-size: .95rem; padding: .3rem .6rem; color: var(--ink); background: #fff; border: 1px solid #c9d0d9; border-radius: 4px; }
+.adrr .btn { cursor: pointer; }
+
+/* Replay */
+.adrr .replay { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 1rem; }
+.adrr .replay canvas { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+.adrr .replay .main { aspect-ratio: 16 / 10; }
+.adrr .replay .close { aspect-ratio: 1; }
+.adrr .readout { margin: .8rem 0 0; font-size: .95rem; }
+.adrr .readout div { display: flex; justify-content: space-between; gap: .6rem; padding: .22rem 0; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.adrr .key { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .4em; }
+
+/* Charts */
+.adrr .chart { background: #fff; border-radius: 4px; padding: .6rem .8rem; }
+.adrr .chart svg { width: 100%; height: auto; display: block; }
+.adrr .chart text { font: 12px sans-serif; fill: #5a6675; }
+.adrr .legend { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; font-size: .92rem; color: #5a6675; margin-bottom: .3rem; }
+#tip { position: fixed; z-index: 1100; pointer-events: none; padding: .25rem .5rem; font-size: .85rem; color: #fff; background: #18212c; border-radius: 3px; opacity: 0; transition: opacity .1s; white-space: nowrap; }
+
+/* Maths */
+.adrr .katex-display { overflow-x: auto; overflow-y: hidden; padding: .15rem 0; margin: .9rem 0; }
+
+@media (max-width: 760px) {
+  .adrr .replay { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Additions for this post */
+.adrr .run-video.wide-video { max-width: 100%; }
+.adrr .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; margin: 1.2rem 0; padding: 0; list-style: none; counter-reset: step; }
+.adrr .pipeline li { position: relative; margin: 0; padding: .65rem .75rem .7rem; border: 1px solid var(--rule); border-radius: 4px; font-size: .93rem; line-height: 1.4; }
+.adrr .pipeline li b { display: block; margin-bottom: .15rem; }
+.adrr .pipeline li::before { counter-increment: step; content: counter(step); position: absolute; top: .55rem; right: .65rem; font: 600 .8rem monospace; color: var(--muted); }
+.adrr .ok { color: #2a7a3b; }
+.adrr .bad { color: #b3261e; }
+.adrr tr.best td { font-weight: 600; }
+.adrr .caption { margin-top: .55rem; color: var(--muted); font-size: .94rem; line-height: 1.45; }
+.adrr .replay .main { aspect-ratio: 5 / 2; }
